@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vitin Automóveis | Seminovos em Apucarana - PR</title>
+<meta name="description" content="Vitin Automóveis em Apucarana - PR. Compra, venda, troca e financiamento de veículos de procedência com perícias aprovadas. Rua Gastão Vidigal, 595 - Centro.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --dark:#0b0d10; --dark-2:#15181d; --line:#e6e8ec; --text:#1c1f24; --muted:#6b7280;
+  --accent:#e1251b; --accent-dark:#b81c14; --wa:#25d366; --radius:14px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--text);background:#f4f5f7;line-height:1.5}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{width:min(1200px,92%);margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:600;font-size:.95rem;border:0;cursor:pointer;transition:.2s}
+.btn-accent{background:var(--accent);color:#fff}.btn-accent:hover{background:var(--accent-dark)}
+.btn-wa{background:var(--wa);color:#fff}.btn-wa:hover{filter:brightness(.92)}
+.btn-ghost{border:2px solid #fff;color:#fff}.btn-ghost:hover{background:#fff;color:var(--dark)}
+.ico{width:20px;height:20px;fill:currentColor;flex:none}
+.section{padding:72px 0}
+.section-title{text-align:center;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;margin-bottom:8px}
+.section-sub{text-align:center;color:var(--muted);margin-bottom:40px}
+
+/* Header */
+header{position:sticky;top:0;z-index:50;background:var(--dark);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.5px;white-space:nowrap}
+.nav .btn-wa{white-space:nowrap}
+@media (max-width:1100px){.nav .btn-wa span{display:none}.nav .btn-wa{padding:10px}}
+.brand img{width:46px;height:46px;border-radius:50%}
+.brand small{display:block;font-weight:500;font-size:.7rem;letter-spacing:3px;color:#9ca3af}
+.menu{display:flex;gap:28px;list-style:none;font-size:.85rem;font-weight:600;text-transform:uppercase}
+.menu a:hover{color:var(--accent)}
+.menu-toggle{display:none;background:none;border:0;color:#fff;cursor:pointer}
+@media (max-width:900px){
+  .menu{position:absolute;top:72px;left:0;right:0;background:var(--dark);flex-direction:column;gap:0;display:none}
+  .menu.open{display:flex}
+  .menu a{display:block;padding:16px 4%;border-top:1px solid #222}
+  .menu-toggle{display:block}
+  .nav .btn-wa span{display:none}
+  .nav .btn-wa{padding:10px}
+}
+
+/* Hero */
+.hero{position:relative;color:#fff;min-height:520px;display:flex;align-items:center;
+  background:linear-gradient(90deg,rgba(11,13,16,.95) 0%,rgba(11,13,16,.7) 45%,rgba(11,13,16,.2) 100%),url(img/carros/taos.jpg) center 35%/cover}
+.hero h1{font-size:clamp(1.7rem,5vw,3.4rem);font-weight:800;line-height:1.1;text-transform:uppercase;max-width:620px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p{margin:18px 0 30px;font-size:1.1rem;color:#d1d5db;max-width:520px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.tags span{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.8rem;font-weight:600}
+
+/* Search */
+.search{background:var(--dark-2);color:#fff;padding:26px 0}
+.search .container{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px}
+.search label{font-weight:600;font-size:1.05rem}
+.search-box{flex:1;min-width:260px;display:flex;background:#fff;border-radius:999px;overflow:hidden}
+.search-box input{flex:1;border:0;padding:14px 22px;font:inherit;outline:none;min-width:0}
+.search-box button{background:var(--accent);border:0;color:#fff;padding:0 22px;cursor:pointer}
+.bodies{display:flex;gap:10px;flex-wrap:wrap;width:100%}
+.bodies button{background:transparent;color:#cbd5e1;border:1px solid #333a44;border-radius:999px;padding:8px 18px;font:600 .85rem Poppins,sans-serif;cursor:pointer;transition:.2s}
+.bodies button:hover,.bodies button.active{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px}
+.card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 4px 18px rgba(0,0,0,.06);display:flex;flex-direction:column;transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(0,0,0,.12)}
+.card-img{position:relative;aspect-ratio:4/3;overflow:hidden;background:#ddd}
+.card-img img{width:100%;height:100%;object-fit:cover;object-position:center 62%;transition:.4s}
+.card:hover .card-img img{transform:scale(1.05)}
+.badge{position:absolute;top:12px;left:12px;background:var(--wa);color:#fff;font-size:.7rem;font-weight:700;padding:5px 12px;border-radius:999px;text-transform:uppercase;letter-spacing:.5px}
+.badge.sold{background:var(--accent)}
+.card-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.year{color:var(--muted);font-size:.85rem;font-weight:500}
+.card h3{font-size:1.1rem;font-weight:700;text-transform:uppercase;line-height:1.25;margin-top:2px}
+.version{font-size:.85rem;color:var(--muted);text-transform:uppercase;margin-bottom:12px}
+.price{font-size:1.25rem;font-weight:700;color:var(--accent);margin-top:auto}
+.loc{font-size:.8rem;color:var(--muted);margin:2px 0 14px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:16px}
+.specs div{background:#f4f5f7;border-radius:8px;padding:8px 4px;text-align:center;font-size:.7rem;font-weight:600;text-transform:uppercase;color:#4b5563}
+.specs svg{width:16px;height:16px;fill:var(--accent);margin:0 auto 3px;display:block}
+.card .btn{width:100%}
+.empty{display:none;text-align:center;color:var(--muted);padding:30px}
+.sold-grid .card{opacity:.92}
+.sold-grid .card-img img{filter:grayscale(.35)}
+
+/* Features */
+.features{background:var(--dark);color:#fff}
+.features .grid{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1000px){.features .grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.features .grid{grid-template-columns:1fr}}
+.feat{background:var(--dark-2);border:1px solid #23272e;border-radius:var(--radius);padding:28px}
+.feat svg{width:40px;height:40px;fill:var(--accent);margin-bottom:14px}
+.feat h3{font-size:1.05rem;margin-bottom:6px}
+.feat p{color:#9ca3af;font-size:.9rem}
+.features .section-sub{color:#9ca3af}
+
+/* Financiamento */
+.finance{background:linear-gradient(120deg,var(--accent) 0%,var(--accent-dark) 100%);color:#fff;border-radius:20px;padding:48px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px}
+.finance h2{font-size:clamp(1.5rem,3vw,2rem);font-weight:800}
+.finance p{opacity:.9;max-width:560px}
+.finance .btn{background:#fff;color:var(--accent-dark)}
+
+/* Empresa */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about img{border-radius:20px;aspect-ratio:4/3;object-fit:cover;object-position:center 40%;width:100%}
+.about h2{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:700;margin-bottom:16px}
+.about p{color:var(--muted);margin-bottom:14px}
+@media (max-width:800px){.about{grid-template-columns:1fr}.finance{padding:32px}}
+
+/* Contato */
+.contact{display:grid;grid-template-columns:1fr 1.3fr;gap:32px}
+.phones{display:flex;flex-direction:column;gap:12px}
+.phone{display:flex;align-items:center;gap:14px;background:#fff;border-radius:12px;padding:16px 18px;box-shadow:0 2px 10px rgba(0,0,0,.05);transition:.2s}
+.phone:hover{transform:translateX(4px)}
+.phone .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--wa);color:#fff;flex:none}
+.phone .ic.tel{background:var(--dark)}
+.phone strong{display:block;font-size:1.05rem}
+.phone span{font-size:.85rem;color:var(--muted)}
+.address{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.05);font-size:.95rem}
+.address b{display:block;margin-bottom:4px}
+.map{border:0;width:100%;height:100%;min-height:380px;border-radius:16px}
+@media (max-width:800px){.contact{grid-template-columns:1fr}}
+
+/* Footer */
+footer{background:var(--dark);color:#9ca3af;padding:40px 0 24px;font-size:.9rem}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;margin-bottom:24px}
+footer .brand{color:#fff}
+footer a:hover{color:#fff}
+.socials{display:flex;gap:12px}
+.socials a{width:40px;height:40px;border-radius:50%;background:var(--dark-2);display:grid;place-items:center;color:#fff}
+.copy{border-top:1px solid #23272e;padding-top:18px;text-align:center;font-size:.8rem}
+
+/* Flutuantes */
+.float{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:12px;z-index:60}
+.float a{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:.2s}
+.float a:hover{transform:scale(1.08)}
+.float .wa{background:var(--wa);animation:pulse 2s infinite}
+.float .ig{background:linear-gradient(45deg,#f09433,#dc2743,#bc1888);width:48px;height:48px;margin-left:auto}
+.float svg{width:30px;height:30px;fill:currentColor}
+.float .ig svg{width:24px;height:24px}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.43 9.43 0 0 1-1.44-5.03c0-5.2 4.24-9.44 9.45-9.44 2.52 0 4.9.99 6.68 2.77a9.37 9.37 0 0 1 2.76 6.68c0 5.21-4.24 9.44-9.44 9.44m8.04-17.48A11.3 11.3 0 0 0 12.05.7C5.78.7.68 5.8.68 12.06c0 2 .52 3.96 1.52 5.68L.58 23.7l6.1-1.6a11.3 11.3 0 0 0 5.36 1.37h.01c6.27 0 11.37-5.1 11.37-11.37 0-3.03-1.18-5.89-3.33-8.04"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16M12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.3-1.46.72-2.12 1.38A5.9 5.9 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.79.72 1.46 1.38 2.12.66.66 1.33 1.08 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.9 5.9 0 0 0 2.12-1.38 5.9 5.9 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.9 5.9 0 0 0-1.38-2.12A5.9 5.9 0 0 0 19.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0m0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32M12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8m6.4-11.85a1.44 1.44 0 1 0 0 2.88 1.44 1.44 0 0 0 0-2.88"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><path d="M5 3a2 2 0 0 0-1 3.73V17.3A2 2 0 1 0 6 17.3V13h5v4.27A2 2 0 1 0 13 17.3V13h5a2 2 0 0 0 2-2V6.73A2 2 0 1 0 18 6.73V11h-5V6.73A2 2 0 1 0 11 6.73V11H6V6.73A2 2 0 0 0 5 3"/></symbol>
+  <symbol id="i-km" viewBox="0 0 24 24"><path d="M12 4a10 10 0 0 0-8.66 15h17.32A10 10 0 0 0 12 4m0 2a8 8 0 0 1 7.42 11H4.58A8 8 0 0 1 12 6m4.24 2.34-5.2 4.24a1.5 1.5 0 1 0 2.12 2.12z"/></symbol>
+  <symbol id="i-fuel" viewBox="0 0 24 24"><path d="M12 2s-6 6.5-6 11a6 6 0 0 0 12 0c0-4.5-6-11-6-11m0 16.5a3.5 3.5 0 0 1-3.5-3.5c0-.6.2-1.3.5-2a3 3 0 0 0 3 3 3 3 0 0 0 2.3-1.1c.1.4.2.7.2 1.1a3.5 3.5 0 0 1-2.5 2.5"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></symbol>
+</svg>
+
+<header>
+  <div class="container nav">
+    <a href="#" class="brand"><img src="img/logo.jpg" alt="Logo Vitin Automóveis"><div>VITIN AUTOMÓVEIS<small>APUCARANA · PR</small></div></a>
+    <ul class="menu" id="menu">
+      <li><a href="#estoque">Estoque</a></li>
+      <li><a href="#vendidos">Vendidos</a></li>
+      <li><a href="#financiamento">Financiamento</a></li>
+      <li><a href="#empresa">Empresa</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg><span>(43) 9 9912-2716</span></a>
+      <button class="menu-toggle" aria-label="Abrir menu" onclick="document.getElementById('menu').classList.toggle('open')"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="tags"><span>Compra</span><span>Vende</span><span>Troca</span><span>Financia</span></div>
+    <h1>Seu próximo veículo <em>está aqui</em></h1>
+    <p>Veículos de procedência com perícias aprovadas. Atendimento rápido e as melhores condições de Apucarana.</p>
+    <div class="actions">
+      <a href="#estoque" class="btn btn-accent">Ver estoque</a>
+      <a class="btn btn-ghost" data-wa data-msg="Olá! Vim pelo site e gostaria de mais informações." href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Fale conosco</a>
+    </div>
+  </div>
+</section>
+
+<section class="search" aria-label="Buscar veículo">
+  <div class="container">
+    <label for="q">Encontre seu veículo</label>
+    <div class="search-box">
+      <input id="q" type="search" placeholder="Pesquise por modelo ou marca">
+      <button aria-label="Buscar" onclick="document.getElementById('estoque').scrollIntoView()"><svg class="ico" viewBox="0 0 24 24"><path d="M10 2a8 8 0 0 1 6.32 12.9l5.39 5.4-1.41 1.4-5.4-5.39A8 8 0 1 1 10 2m0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12"/></svg></button>
+    </div>
+    <div class="bodies" id="bodies">
+      <button class="active" data-body="">Todos</button>
+      <button data-body="Hatch">Hatch</button>
+      <button data-body="Sedan">Sedan</button>
+      <button data-body="SUV">SUV</button>
+      <button data-body="Picape">Picape</button>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="estoque">
+  <div class="container">
+    <h2 class="section-title">Encontre o veículo dos seus sonhos</h2>
+    <p class="section-sub">Confira nosso estoque disponível. Preços e condições pelo WhatsApp.</p>
+    <div class="grid" id="stock"></div>
+    <p class="empty" id="empty">Nenhum veículo encontrado com esse filtro. <a href="#" data-wa data-msg="Olá! Estou procurando um veículo que não encontrei no site." style="color:var(--accent);font-weight:600" target="_blank" rel="noopener">Fale com a gente</a> que encontramos para você.</p>
+  </div>
+</section>
+
+<section class="section features">
+  <div class="container">
+    <h2 class="section-title">Por que comprar na Vitin?</h2>
+    <p class="section-sub">Segurança e transparência do início ao fim</p>
+    <div class="grid">
+      <div class="feat"><svg viewBox="0 0 24 24"><path d="M12 1 3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5zm-2 16-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9z"/></svg><h3>Perícia aprovada</h3><p>Todos os veículos com procedência garantida e perícias aprovadas.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zm-1 7V3.5L18.5 9zM8 13h8v2H8zm0 4h5v2H8z"/></svg><h3>Financiamento</h3><p>Trabalhamos com os principais bancos para aprovar seu crédito.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24"><path d="M6.99 11 3 15l3.99 4v-3H14v-2H6.99zM21 9l-3.99-4v3H10v2h7.01v3z"/></svg><h3>Aceitamos troca</h3><p>Seu usado vale como entrada na compra do próximo veículo.</p></div>
+      <div class="feat"><svg viewBox="0 0 24 24"><path d="M11.8 10.9c-2.27-.59-3-1.2-3-2.15 0-1.09 1.01-1.85 2.7-1.85 1.78 0 2.44.85 2.5 2.1h2.21c-.07-1.72-1.12-3.3-3.21-3.81V3h-3v2.16c-1.94.42-3.5 1.68-3.5 3.61 0 2.31 1.91 3.46 4.7 4.13 2.5.6 3 1.48 3 2.41 0 .69-.49 1.79-2.7 1.79-2.06 0-2.87-.92-2.98-2.1h-2.2c.12 2.19 1.76 3.42 3.68 3.83V21h3v-2.15c1.95-.37 3.5-1.5 3.5-3.55 0-2.84-2.43-3.81-4.7-4.4"/></svg><h3>Compramos seu carro</h3><p>Avaliação justa e pagamento rápido. Fale com a gente.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="vendidos">
+  <div class="container">
+    <h2 class="section-title">Vendidos recentemente</h2>
+    <p class="section-sub">Clientes satisfeitos que já saíram com o carro novo da Vitin</p>
+    <div class="grid sold-grid" id="sold"></div>
+  </div>
+</section>
+
+<section class="section" id="financiamento" style="padding-top:0">
+  <div class="container">
+    <div class="finance">
+      <div>
+        <h2>Financie seu veículo com a Vitin</h2>
+        <p>Simulação sem compromisso, aprovação ágil e as melhores taxas. Envie seus dados pelo WhatsApp e receba sua proposta.</p>
+      </div>
+      <a class="btn" data-wa data-msg="Olá! Gostaria de fazer uma simulação de financiamento." href="#" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Simular financiamento</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="empresa" style="background:#fff">
+  <div class="container about">
+    <img src="img/carros/toro.jpg" alt="Showroom da Vitin Automóveis em Apucarana" loading="lazy">
+    <div>
+      <h2>Sobre a Vitin Automóveis</h2>
+      <p>Localizada no Centro de Apucarana, a Vitin Automóveis é especializada em compra, venda, troca e financiamento de veículos seminovos.</p>
+      <p>Nosso compromisso é oferecer carros de procedência, com perícias aprovadas, em um showroom coberto e um atendimento próximo, transparente e rápido.</p>
+      <a href="#contato" class="btn btn-accent" style="margin-top:8px">Venha nos visitar</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contato">
+  <div class="container">
+    <h2 class="section-title">Confira nossos telefones</h2>
+    <p class="section-sub">Atendimento direto com nossa equipe</p>
+    <div class="contact">
+      <div class="phones">
+        <a class="phone" href="https://wa.me/5543999122716" target="_blank" rel="noopener"><div class="ic"><svg class="ico"><use href="#i-wa"/></svg></div><div><strong>(43) 9 9912-2716</strong><span>Vitinho · WhatsApp</span></div></a>
+        <a class="phone" href="https://wa.me/5543998645300" target="_blank" rel="noopener"><div class="ic"><svg class="ico"><use href="#i-wa"/></svg></div><div><strong>(43) 9 9864-5300</strong><span>Vitor · WhatsApp</span></div></a>
+        <a class="phone" href="https://wa.me/5543996188585" target="_blank" rel="noopener"><div class="ic"><svg class="ico"><use href="#i-wa"/></svg></div><div><strong>(43) 9 9618-8585</strong><span>João · WhatsApp</span></div></a>
+        <a class="phone" href="tel:+554330341516"><div class="ic tel"><svg class="ico"><use href="#i-phone"/></svg></div><div><strong>(43) 3034-1516</strong><span>Telefone fixo</span></div></a>
+        <div class="address"><b>Endereço</b>Rua Gastão Vidigal, nº 595 - Centro<br>Apucarana - PR</div>
+      </div>
+      <iframe class="map" title="Mapa Vitin Automóveis" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Rua%20Gast%C3%A3o%20Vidigal%2C%20595%2C%20Centro%2C%20Apucarana%20-%20PR&z=16&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="row">
+      <div>
+        <a href="#" class="brand"><img src="img/logo.jpg" alt=""><div>VITIN AUTOMÓVEIS<small>APUCARANA · PR</small></div></a>
+        <p style="margin-top:12px">Compra | Vende | Troca | Financia</p>
+      </div>
+      <div>
+        <p><b style="color:#fff">Endereço</b><br>Rua Gastão Vidigal, 595 - Centro<br>Apucarana - PR</p>
+      </div>
+      <div>
+        <p><b style="color:#fff">Contato</b><br><a href="https://wa.me/5543999122716" target="_blank" rel="noopener">(43) 9 9912-2716</a><br><a href="tel:+554330341516">(43) 3034-1516</a></p>
+      </div>
+      <div class="socials">
+        <a href="https://www.instagram.com/vitinhoautomoveisapucarana/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico"><use href="#i-ig"/></svg></a>
+        <a data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
+      </div>
+    </div>
+    <p class="copy">© <span id="y"></span> Vitin Automóveis · Todos os direitos reservados</p>
+  </div>
+</footer>
+
+<div class="float">
+  <a class="ig" href="https://www.instagram.com/vitinhoautomoveisapucarana/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+  <a class="wa" data-wa data-msg="Olá! Vim pelo site da Vitin Automóveis." href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a>
+</div>
+
+<script>
+// Para adicionar/remover carros, edite apenas estas listas.
+const WA = '5543999122716';
+const estoque = [
+  { marca:'VW', modelo:'Polo', versao:'Highline 1.0 TSI', ano:'2024/2025', km:'29.000 km', cambio:'Automático', comb:'Flex', carroceria:'Hatch', foto:'polo' },
+  { marca:'VW', modelo:'Taos', versao:'Highline 1.4 250 TSI', ano:'2021/2022', km:'74.000 km', cambio:'Automático', comb:'Flex', carroceria:'SUV', foto:'taos' },
+  { marca:'Fiat', modelo:'Strada', versao:'Freedom 1.3 CS', ano:'2025/2026', km:'17.000 km', cambio:'Manual', comb:'Flex', carroceria:'Picape', foto:'strada' },
+  { marca:'VW', modelo:'Saveiro', versao:'Trendline 1.6', ano:'2019/2019', km:'155.600 km', cambio:'Manual', comb:'Flex', carroceria:'Picape', foto:'saveiro' },
+];
+const vendidos = [
+  { marca:'Fiat', modelo:'Toro', versao:'Ranch AT9 2.0 4x4 Diesel', ano:'2024/2025', km:'36.700 km', cambio:'Automático', comb:'Diesel', foto:'toro' },
+  { marca:'VW', modelo:'Nivus', versao:'Highline 200 TSI Launch Edition', ano:'2023/2024', km:'49.000 km', cambio:'Automático', comb:'Flex', foto:'nivus' },
+  { marca:'Nissan', modelo:'Kicks', versao:'SV 1.6', ano:'2018', km:'100.000 km', cambio:'Automático', comb:'Flex', foto:'kicks' },
+  { marca:'Ford', modelo:'EcoSport', versao:'Titanium 2.0', ano:'2017/2018', km:'81.700 km', cambio:'Automático', comb:'Flex', foto:'ecosport' },
+  { marca:'VW', modelo:'Fox', versao:'Comfortline 1.0', ano:'2015/2015', km:'100.000 km', cambio:'Manual', comb:'Flex', foto:'fox' },
+  { marca:'VW', modelo:'Voyage', versao:'Trendline 1.6', ano:'2013/2014', km:'155.000 km', cambio:'Manual', comb:'Flex', foto:'voyage' },
+  { marca:'Chevrolet', modelo:'Corsa', versao:'Maxx 1.4', ano:'2009/2010', km:'120.000 km', cambio:'Manual', comb:'Flex', foto:'corsa' },
+];
+
+const waLink = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+const nome = c => `${c.marca} ${c.modelo} ${c.versao} ${c.ano}`;
+
+function card(c, sold){
+  return `<article class="card">
+    <div class="card-img"><img src="img/carros/${c.foto}.jpg" alt="${nome(c)}" loading="lazy"><span class="badge${sold?' sold':''}">${sold?'Vendido':'Disponível'}</span></div>
+    <div class="card-body">
+      <span class="year">${c.ano}</span>
+      <h3>${c.marca} ${c.modelo}</h3>
+      <p class="version">${c.versao}</p>
+      <div class="specs">
+        <div><svg><use href="#i-gear"/></svg>${c.cambio}</div>
+        <div><svg><use href="#i-km"/></svg>${c.km}</div>
+        <div><svg><use href="#i-fuel"/></svg>${c.comb}</div>
+      </div>
+      ${sold
+        ? `<a class="btn btn-accent" href="${waLink(`Olá! Vi que o ${nome(c)} foi vendido. Vocês têm algum parecido?`)}" target="_blank" rel="noopener">Quero um parecido</a>`
+        : `<p class="price">Preço sob consulta</p><p class="loc">📍 Apucarana (PR)</p>
+           <a class="btn btn-wa" href="${waLink(`Olá! Tenho interesse no ${nome(c)}. Qual o valor?`)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-wa"/></svg>Consultar preço</a>`}
+    </div>
+  </article>`;
+}
+
+document.getElementById('sold').innerHTML = vendidos.map(c => card(c, true)).join('');
+
+let body = '';
+const q = document.getElementById('q');
+function render(){
+  const t = q.value.trim().toLowerCase();
+  const list = estoque.filter(c => (!body || c.carroceria === body) && nome(c).toLowerCase().includes(t));
+  document.getElementById('stock').innerHTML = list.map(c => card(c, false)).join('');
+  document.getElementById('empty').style.display = list.length ? 'none' : 'block';
+}
+q.addEventListener('input', render);
+document.getElementById('bodies').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#bodies button').forEach(x => x.classList.toggle('active', x === b));
+  body = b.dataset.body; render();
+  document.getElementById('estoque').scrollIntoView();
+});
+render();
+
+document.querySelectorAll('[data-wa]').forEach(a => a.href = waLink(a.dataset.msg || 'Olá! Vim pelo site da Vitin Automóveis.'));
+document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
+document.getElementById('y').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
